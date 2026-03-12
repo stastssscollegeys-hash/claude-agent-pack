@@ -1,0 +1,98 @@
+{
+  "$schema": "skill-mapping-schema.json",
+  "version": "1.0.0",
+  "description": "Skill auto-mapping - auto-detect required skills from task keywords",
+  "mappings": [
+    {
+      "triggers": ["要件定義", "仕様書", "requirements"],
+      "skill": "sdd-req100",
+      "strict": false,
+      "description": "Requirements definition (EARS-compliant)"
+    },
+    {
+      "triggers": ["設計書", "アーキテクチャ", "architecture"],
+      "skill": "sdd-design",
+      "strict": false,
+      "description": "Architecture design document"
+    },
+    {
+      "triggers": ["要件定義から設計まで", "SDD", "フル設計"],
+      "skill": "sdd-full",
+      "strict": false,
+      "description": "Full SDD pipeline (requirements → design → tasks)"
+    },
+    {
+      "triggers": ["タスク分解", "実装タスク", "task breakdown"],
+      "skill": "sdd-tasks",
+      "strict": false,
+      "description": "Implementation task breakdown"
+    },
+    {
+      "triggers": ["脅威分析", "STRIDE", "threat model"],
+      "skill": "sdd-threat",
+      "strict": false,
+      "description": "STRIDE threat analysis"
+    },
+    {
+      "triggers": ["URL分析", "サイト解析", "ページ構造", "リンク抽出"],
+      "skill": "url-all",
+      "strict": false,
+      "description": "URL complete analysis"
+    },
+    {
+      "triggers": ["画像品質チェック", "ビジュアルQA", "画像分析"],
+      "skill": "agentic-vision",
+      "strict": false,
+      "description": "Image analysis (Gemini)"
+    },
+    {
+      "triggers": ["ディープリサーチ", "深層リサーチ", "徹底リサーチ", "deep research"],
+      "skills": ["world-research", "mega-research", "unified-research", "research"],
+      "strict": false,
+      "description": "Deep research (multi-skill)",
+      "mode": "all"
+    },
+    {
+      "triggers": ["世界リサーチ", "SNSリサーチ", "グローバル検索", "論文検索"],
+      "skill": "world-research",
+      "strict": false,
+      "description": "Global SNS & academic paper search"
+    },
+    {
+      "triggers": ["統合リサーチ", "マルチソース"],
+      "skill": "unified-research",
+      "strict": false,
+      "description": "Multi-source integrated research"
+    },
+    {
+      "triggers": ["リサーチ", "調査", "深掘り"],
+      "skill": "research",
+      "strict": false,
+      "description": "Basic research"
+    },
+    {
+      "triggers": ["セキュリティスキャン", "脆弱性チェック"],
+      "skill": "security-scan-trivy",
+      "strict": false,
+      "description": "Security vulnerability scan (Trivy)"
+    },
+    {
+      "triggers": ["図表", "ダイアグラム", "diagram"],
+      "skill": "diagram-illustration",
+      "strict": false,
+      "description": "Diagram & illustration creation"
+    },
+    {
+      "triggers": ["コピーライティング", "セールスコピー", "copywriting"],
+      "skill": "copywriting-helper",
+      "strict": false,
+      "description": "Copywriting assistance"
+    }
+  ],
+  "notes": [
+    "strict: true blocks execution without the skill (exit code 2)",
+    "strict: false shows warning only (execution continues)",
+    "First matching trigger is used when multiple match",
+    "Triggers use partial matching"
+  ]
+}

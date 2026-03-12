@@ -1,0 +1,32 @@
+{
+  "name": "claude-agent-pack",
+  "version": "1.0.0",
+  "description": "Claude Code Extension Pack - Skills, Agents & Hooks for professional development",
+  "main": "src/index.js",
+  "scripts": {
+    "setup": "bash scripts/install.sh",
+    "update": "bash scripts/update.sh",
+    "diagnose": "node scripts/diagnose.js",
+    "diagnose:full": "node scripts/diagnose.js --full",
+    "diagnose:fix": "node scripts/diagnose.js --fix",
+    "test": "jest --runInBand",
+    "build": "tsc --noEmit",
+    "agents:list": "node scripts/list-agents.js",
+    "skills:list": "node scripts/list-skills.js",
+    "mcp:health": "node scripts/mcp-health-check.js"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "claude",
+    "claude-code",
+    "development",
+    "automation",
+    "mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
